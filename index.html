@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="论文格式与排版实操调查问卷：字体、目录、页码、图表、公式、参考文献等动手环节的痛点调研。">
+  <title>论文格式与排版实操调查问卷</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">TF</span>
+        <span class="brand-text">
+          <strong>论文排版调研</strong>
+          <small>Thesis Format Survey</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="pill">约 7 分钟</span>
+        <span class="pill">匿名</span>
+        <span class="pill">本地运行</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" id="intro">
+      <h1>论文格式与排版实操调查问卷</h1>
+      <p class="lead">
+        这份问卷只问“动手做格式”这一环：字体字号、目录页码、图表公式、参考文献、定稿导出等具体操作上的麻烦，
+        不涉及选题、导师和心理话题。
+      </p>
+      <ul class="intro-list">
+        <li><strong>匿名填写</strong>：答案只保存在你自己的浏览器里，点击导出前不会上传到任何服务器。</li>
+        <li><strong>可中断</strong>：填写进度自动保存，关掉页面再打开还能继续。</li>
+        <li><strong>可导出</strong>：提交后生成 CSV / JSON 文件，方便汇总统计。</li>
+      </ul>
+      <div class="intro-actions">
+        <button class="btn btn-primary" id="startBtn" type="button">开始填写</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">清空上次进度</button>
+      </div>
+      <p class="hint" id="draftHint" hidden></p>
+    </section>
+
+    <section class="survey" id="survey" hidden>
+      <div class="progress-block">
+        <div class="progress-labels">
+          <span id="sectionLabel">第 1 / 6 部分</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 id="sectionTitle"></h2>
+        <p id="sectionDesc"></p>
+      </div>
+
+      <form id="questionForm" novalidate>
+        <div id="questionList"></div>
+      </form>
+
+      <p class="error-box" id="errorBox" hidden></p>
+
+      <nav class="nav-actions">
+        <button class="btn btn-ghost" id="prevBtn" type="button">上一页</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">下一页</button>
+        <button class="btn btn-primary" id="submitBtn" type="button" hidden>提交并导出</button>
+      </nav>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-icon">✓</div>
+      <h2>填写完成，谢谢！</h2>
+      <p id="resultSummary"></p>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="downloadCsvBtn" type="button">下载 CSV（逐题）</button>
+        <button class="btn btn-ghost" id="downloadWideBtn" type="button">下载 CSV（一行一份）</button>
+        <button class="btn btn-ghost" id="downloadJsonBtn" type="button">下载 JSON</button>
+      </div>
+      <p class="hint">文件只在你本机生成，不会上传。把 CSV 汇总后即可做频数与交叉分析。</p>
+      <button class="link-btn" id="restartBtn" type="button">再填一份</button>
+    </section>
+
+    <section class="tips">
+      <h3>数据怎么用</h3>
+      <ol>
+        <li>每位填答者提交后下载“一行一份”的 CSV。</li>
+        <li>把多份 CSV 的第 2 行合并到同一张表，保留表头，即可在 Excel 中做透视表。</li>
+        <li>多选题已用中文分号「；」分隔，统计时按分隔符拆分计数。</li>
+        <li>量表题答案为文字档位，可按 1–5 映射为分值后求均值。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT License · 问卷内容与代码均可自由使用</span>
+      <span id="versionLabel"></span>
+    </div>
+  </footer>
+
+  <script src="data/questions.js"></script>
+  <script src="assets/survey-core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

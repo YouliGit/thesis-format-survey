@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 日志
+*.log
+npm-debug.log*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 导出的答卷数据（含个人信息，不要提交）
+exports/
+answers/
+*.csv
+*.json
+!package.json
+!data/*.json

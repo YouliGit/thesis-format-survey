@@ -1,0 +1,32 @@
+{
+  "name": "thesis-format-survey",
+  "version": "1.0.0",
+  "private": false,
+  "description": "论文格式与排版实操调查问卷：一份可直接运行、离线填写、导出 CSV/JSON 的静态问卷",
+  "keywords": [
+    "survey",
+    "questionnaire",
+    "thesis",
+    "formatting",
+    "academic-writing",
+    "vanilla-js"
+  ],
+  "author": "YouliGit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YouliGit/thesis-format-survey.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YouliGit/thesis-format-survey/issues"
+  },
+  "homepage": "https://github.com/YouliGit/thesis-format-survey#readme",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test test/core.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
